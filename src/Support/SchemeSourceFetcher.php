@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Support;
+namespace PHPArazzo\Laravel\Support;
 
 use Alama\Arazzo\Sources\Exceptions\SourceFetchException;
 use Alama\Arazzo\Sources\Resolver\Fetchers\HttpFetcher;
@@ -24,7 +24,7 @@ use Psr\Http\Message\RequestFactoryInterface;
  *
  * @internal stays out of the advertised contract; not part of the public API surface
  */
-final class SchemeSourceFetcher implements SourceFetcher
+class SchemeSourceFetcher implements SourceFetcher
 {
     /**
      * @param  array<string, SourceFetcher>  $fetchers

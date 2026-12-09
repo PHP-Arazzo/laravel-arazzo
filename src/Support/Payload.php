@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Support;
+namespace PHPArazzo\Laravel\Support;
 
 /**
  * Narrowing for untrusted inbound data: decoded request bodies, cached state
@@ -11,7 +11,7 @@ namespace Alama\Arazzo\Laravel\Support;
  * rather than assumed. Non-string keys are dropped, which matches the
  * name-to-value maps these payloads are read as.
  */
-final class Payload
+class Payload
 {
     /**
      * @return array<string, mixed>

@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Models;
+namespace PHPArazzo\Laravel\Models;
 
-use Alama\Arazzo\Laravel\Support\Config;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use PHPArazzo\Laravel\Support\Config;
 
 /**
  * @property int $id

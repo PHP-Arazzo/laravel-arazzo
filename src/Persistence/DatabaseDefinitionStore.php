@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Persistence;
+namespace PHPArazzo\Laravel\Persistence;
 
 use Alama\Arazzo\Contracts\Spec\ArazzoDocument;
 use Alama\Arazzo\Runner\DefinitionStoreInterface;
@@ -13,7 +13,7 @@ use Alama\Arazzo\Runner\DefinitionStoreInterface;
  *
  * @internal stays out of the advertised contract; not part of the public API surface
  */
-final class DatabaseDefinitionStore implements DefinitionStoreInterface
+class DatabaseDefinitionStore implements DefinitionStoreInterface
 {
     public function __construct(
         private DatabaseDefinitionRegistry $registry,

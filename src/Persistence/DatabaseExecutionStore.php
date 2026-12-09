@@ -2,14 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Persistence;
+namespace PHPArazzo\Laravel\Persistence;
 
 use Alama\Arazzo\Contracts\Spec\Enum\ExecutionStatus;
 use Alama\Arazzo\Contracts\Spec\PendingCorrelation;
-use Alama\Arazzo\Laravel\Support\Config;
 use Alama\Arazzo\Runner\ExecutionStoreInterface;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
 use Illuminate\Database\ConnectionInterface;
+use PHPArazzo\Laravel\Support\Config;
 
 /**
  * Durable execution store: hot state in Redis, execution lifecycle and pending
@@ -22,7 +22,7 @@ use Illuminate\Database\ConnectionInterface;
  *
  * @internal stays out of the advertised contract; not part of the public API surface
  */
-final class DatabaseExecutionStore implements ExecutionStoreInterface
+class DatabaseExecutionStore implements ExecutionStoreInterface
 {
     public function __construct(
         private RedisFactory $redis,

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Support;
+namespace PHPArazzo\Laravel\Support;
 
 use Alama\Arazzo\Runner\AsyncRunner;
 use Illuminate\Contracts\Container\Container;
@@ -14,7 +14,7 @@ use Illuminate\Contracts\Container\Container;
  *
  * @internal stays out of the advertised contract; not part of the public API surface
  */
-final class AsyncGraphResolver
+class AsyncGraphResolver
 {
     public static function resolve(Container $app): ?AsyncRunner
     {

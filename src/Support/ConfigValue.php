@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Support;
+namespace PHPArazzo\Laravel\Support;
 
 /**
  * Safe narrowing of mixed config() values so bindings never cast blind.
  */
-final class ConfigValue
+class ConfigValue
 {
     public static function int(mixed $value, int $default): int
     {

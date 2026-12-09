@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\State;
+namespace PHPArazzo\Laravel\State;
 
-use Alama\Arazzo\Laravel\Support\Payload;
 use Alama\Arazzo\Runtime\State\Interfaces\StateStoreInterface;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
+use PHPArazzo\Laravel\Support\Payload;
 
 /**
  * @internal stays out of the advertised contract; not part of the public API surface

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Lock;
+namespace PHPArazzo\Laravel\Lock;
 
 use Alama\Arazzo\Contracts\Interfaces\LockManagerInterface;
 use Illuminate\Contracts\Cache\Lock;

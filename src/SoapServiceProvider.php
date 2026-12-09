@@ -2,18 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel;
+namespace PHPArazzo\Laravel;
 
+use Alama\Arazzo\Contracts\Interfaces\ExpressionInterface;
 use Alama\Arazzo\Contracts\Interfaces\ReplacementTargetResolverInterface;
-use Alama\Arazzo\Evaluation\EvaluationEngineInterface;
-use Alama\Arazzo\Laravel\Support\SchemeSourceFetcher;
 use Alama\Arazzo\Protocol\Soap\Execution\SoapRequestBuilder;
 use Alama\Arazzo\Protocol\Soap\Execution\WsdlOperationResolver;
-use Alama\Arazzo\Protocol\Soap\Plugins\SourceNormalizer\WsdlSourceNormalizer;
+use Alama\Arazzo\Protocol\Soap\Normalizer\WsdlSourceNormalizer;
 use Alama\Arazzo\Protocol\Soap\Resolver\XPathReplacementTargetResolver;
 use Alama\Arazzo\Sources\Resolver\Interfaces\SourceFetcher;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Support\ServiceProvider;
+use PHPArazzo\Laravel\Support\SchemeSourceFetcher;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Http\Message\StreamFactoryInterface;
 
@@ -27,7 +27,7 @@ use Psr\Http\Message\StreamFactoryInterface;
  *
  * @internal stays out of the advertised contract; not part of the public API surface
  */
-final class SoapServiceProvider extends ServiceProvider
+class SoapServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
@@ -63,7 +63,7 @@ final class SoapServiceProvider extends ServiceProvider
             static fn (Container $app): SoapRequestBuilder => new SoapRequestBuilder(
                 requestFactory: $app->make(RequestFactoryInterface::class),
                 streamFactory: $app->make(StreamFactoryInterface::class),
-                evaluationEngine: $app->make(EvaluationEngineInterface::class),
+                expression: $app->make(ExpressionInterface::class),
                 replacementResolver: $app->make(ReplacementTargetResolverInterface::class),
             ),
         );

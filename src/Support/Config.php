@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Support;
+namespace PHPArazzo\Laravel\Support;
 
 /**
  * Configuration accessor for arazzo package settings.
@@ -13,7 +13,7 @@ namespace Alama\Arazzo\Laravel\Support;
  *
  * @internal stays out of the advertised contract; not part of the public API surface
  */
-final class Config
+class Config
 {
     public static function definitionsTable(): string
     {
