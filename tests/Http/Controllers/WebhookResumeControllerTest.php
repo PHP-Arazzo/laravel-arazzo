@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Http\Controllers;
+namespace PHPArazzo\Laravel\Tests\Http\Controllers;
 
 use Alama\Arazzo\Contracts\Interfaces\PendingCorrelationRegistryInterface;
 use Alama\Arazzo\Contracts\Spec\PendingCorrelation;
-use Alama\Arazzo\Laravel\Queue\Jobs\RunResumeCorrelationJob;
 use Illuminate\Support\Facades\Queue;
+use PHPArazzo\Laravel\Queue\Jobs\RunResumeCorrelationJob;
 
 use function Pest\Laravel\postJson;
 

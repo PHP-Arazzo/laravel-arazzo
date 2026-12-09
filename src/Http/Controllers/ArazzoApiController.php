@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Http\Controllers;
+namespace PHPArazzo\Laravel\Http\Controllers;
 
 use Alama\Arazzo\Cli\Generator\ArazzoGenerator;
 use Alama\Arazzo\Contracts\Spec\Enum\SourceType;
 use Alama\Arazzo\Contracts\Spec\SourceDescription;
-use Alama\Arazzo\Laravel\Support\Payload;
 use Alama\Arazzo\Sources\Resolver\Interfaces\SourceResolver;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use PHPArazzo\Laravel\Support\Payload;
 
 /**
  * @internal stays out of the advertised contract; not part of the public API surface

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Queue\Jobs;
+namespace PHPArazzo\Laravel\Queue\Jobs;
 
 use Alama\Arazzo\Runner\AsyncRunner;
 use Alama\Arazzo\Runner\Data\ExecuteStepJob;

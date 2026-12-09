@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Persistence;
+namespace PHPArazzo\Laravel\Tests\Persistence;
 
 use Alama\Arazzo\Contracts\Spec\Enum\ExecutionStatus;
-use Alama\Arazzo\Laravel\Persistence\DatabaseExecutionStore;
-use Alama\Arazzo\Laravel\Support\Config;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
 use Illuminate\Database\ConnectionInterface;
+use PHPArazzo\Laravel\Persistence\DatabaseExecutionStore;
+use PHPArazzo\Laravel\Support\Config;
 
 it('DatabaseExecutionStore is instantiable', function (): void {
     $redis = \Mockery::mock(RedisFactory::class);

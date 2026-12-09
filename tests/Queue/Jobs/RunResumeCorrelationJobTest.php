@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Queue\Jobs;
+namespace PHPArazzo\Laravel\Tests\Queue\Jobs;
 
-use Alama\Arazzo\Laravel\Queue\Jobs\RunResumeCorrelationJob;
 use Alama\Arazzo\Runner\AsyncRunner;
+use PHPArazzo\Laravel\Queue\Jobs\RunResumeCorrelationJob;
 use ReflectionMethod;
 
 it('RunResumeCorrelationJob stores correlationId and response', function (): void {
@@ -24,9 +24,9 @@ it('RunResumeCorrelationJob handle method accepts AsyncRunner parameter', functi
 it('RunResumeCorrelationJob handle delegates to AsyncRunner::resumeCorrelation', function (): void {
     $job = new RunResumeCorrelationJob('corr-1', ['key' => 'val']);
 
-    // AsyncRunner::create() works with in-memory defaults; resumeCorrelation will
+    // AsyncRunner::make() works with in-memory defaults; resumeCorrelation will
     // throw because there's no persisted correlation, but handle() body is covered.
-    $runner = AsyncRunner::create();
+    $runner = AsyncRunner::make();
     try {
         $job->handle($runner);
     } catch (\Throwable) {

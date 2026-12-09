@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 arch('laravel composes only through the runner facade (F2.2)')
-    ->expect('Alama\Arazzo\Laravel')
+    ->expect('PHPArazzo\Laravel')
     ->not->toUse([
         'Alama\Arazzo\Runner\Sync\StepExecutor',
         'Alama\Arazzo\Runner\Sync\SubWorkflowStepExecutor',

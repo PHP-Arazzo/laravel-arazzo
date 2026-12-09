@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Http\Controllers;
+namespace PHPArazzo\Laravel\Tests\Http\Controllers;
 
 use Alama\Arazzo\Cli\Generator\ArazzoGenerator;
 use Alama\Arazzo\Contracts\Spec\Enum\SourceType;

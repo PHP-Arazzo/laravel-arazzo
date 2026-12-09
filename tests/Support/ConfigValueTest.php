@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Alama\Arazzo\Laravel\Support\ConfigValue;
+use PHPArazzo\Laravel\Support\ConfigValue;
 
 it('narrows ints: passes ints, coerces numerics, defaults otherwise', function (mixed $value, int $default, int $expected) {
     expect(ConfigValue::int($value, $default))->toBe($expected);

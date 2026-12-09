@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Alama\Arazzo\Laravel\Lock\LaravelRedisLockManager;
 use Illuminate\Contracts\Cache\Lock;
 use Illuminate\Support\Facades\Cache;
+use PHPArazzo\Laravel\Lock\LaravelRedisLockManager;
 
 it('blocks on the underlying cache lock and returns the callback result', function (): void {
     $lock = Mockery::mock(Lock::class);

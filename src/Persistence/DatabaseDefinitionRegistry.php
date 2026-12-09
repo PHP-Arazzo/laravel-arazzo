@@ -2,19 +2,19 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Persistence;
+namespace PHPArazzo\Laravel\Persistence;
 
 use Alama\Arazzo\Contracts\Spec\ArazzoDocument;
 use Alama\Arazzo\Contracts\Spec\Enum\Format;
 use Alama\Arazzo\Contracts\Spec\RawDocument;
 use Alama\Arazzo\Document\Parser\Exceptions\ParserException;
 use Alama\Arazzo\Document\Parser\Parser;
-use Alama\Arazzo\Laravel\Support\Config;
 use Alama\Arazzo\Runtime\State\Exceptions\DefinitionHydrationException;
 use Alama\Arazzo\Runtime\State\Interfaces\DefinitionRegistryInterface;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
+use PHPArazzo\Laravel\Support\Config;
 
 /**
  * @internal stays out of the advertised contract; not part of the public API surface

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-use Alama\Arazzo\Laravel\Support\Payload;
+use PHPArazzo\Laravel\Support\Payload;
 
 it('narrows records: keeps maps, drops non-string keys, empties otherwise', function (mixed $value, array $expected) {
     expect(Payload::record($value))->toBe($expected);

@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests;
+namespace PHPArazzo\Laravel\Tests;
 
-use Alama\Arazzo\Laravel\LaravelArazzoServiceProvider;
-use Alama\Arazzo\Laravel\ProtocolHttpServiceProvider;
 use Illuminate\Contracts\Events\Dispatcher;
 use Illuminate\Events\Dispatcher as LaravelDispatcher;
 use Orchestra\Testbench\TestCase as Orchestra;
+use PHPArazzo\Laravel\LaravelArazzoServiceProvider;
+use PHPArazzo\Laravel\ProtocolHttpServiceProvider;
 
 class TestCase extends Orchestra
 {

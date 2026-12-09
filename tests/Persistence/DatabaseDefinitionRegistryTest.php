@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Persistence;
+namespace PHPArazzo\Laravel\Tests\Persistence;
 
 use Alama\Arazzo\Contracts\Spec\ArazzoDocument;
 use Alama\Arazzo\Contracts\Spec\Components;
@@ -10,11 +10,11 @@ use Alama\Arazzo\Contracts\Spec\Enum\Format;
 use Alama\Arazzo\Contracts\Spec\Info;
 use Alama\Arazzo\Contracts\Spec\RawDocument;
 use Alama\Arazzo\Document\Parser\Parser;
-use Alama\Arazzo\Laravel\Persistence\DatabaseDefinitionRegistry;
-use Alama\Arazzo\Laravel\Support\Config;
 use Alama\Arazzo\Runtime\State\Exceptions\DefinitionHydrationException;
 use Illuminate\Support\Facades\DB;
 use InvalidArgumentException;
+use PHPArazzo\Laravel\Persistence\DatabaseDefinitionRegistry;
+use PHPArazzo\Laravel\Support\Config;
 use ReflectionMethod;
 
 function definitionRawRoot(string $title = 'Test Doc'): array

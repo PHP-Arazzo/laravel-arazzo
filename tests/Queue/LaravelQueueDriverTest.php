@@ -9,11 +9,11 @@ use Alama\Arazzo\Contracts\Spec\StepFlow;
 use Alama\Arazzo\Contracts\Spec\StepIo;
 use Alama\Arazzo\Contracts\Spec\StepTarget;
 use Alama\Arazzo\Contracts\State\WorkflowContext;
-use Alama\Arazzo\Laravel\Queue\Jobs\RunExecuteStepJob;
-use Alama\Arazzo\Laravel\Queue\Jobs\RunResumeCorrelationJob;
-use Alama\Arazzo\Laravel\Queue\LaravelQueueDriver;
 use Alama\Arazzo\Runner\Data\ExecuteStepJob;
 use Illuminate\Support\Facades\Queue;
+use PHPArazzo\Laravel\Queue\Jobs\RunExecuteStepJob;
+use PHPArazzo\Laravel\Queue\Jobs\RunResumeCorrelationJob;
+use PHPArazzo\Laravel\Queue\LaravelQueueDriver;
 
 it('wraps ExecuteStepJob in RunExecuteStepJob and pushes immediately when no delay is given', function (): void {
     Queue::fake();

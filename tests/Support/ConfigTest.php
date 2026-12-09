@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Support;
+namespace PHPArazzo\Laravel\Tests\Support;
 
-use Alama\Arazzo\Laravel\Support\Config;
+use PHPArazzo\Laravel\Support\Config;
 
 it('definitionsTable returns configured table name', function (): void {
     config(['arazzo.definitions_table' => 'custom_definitions']);

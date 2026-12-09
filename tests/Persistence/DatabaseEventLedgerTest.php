@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Persistence;
+namespace PHPArazzo\Laravel\Tests\Persistence;
 
-use Alama\Arazzo\Laravel\Persistence\DatabaseEventLedger;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Database\Query\Builder;
+use PHPArazzo\Laravel\Persistence\DatabaseEventLedger;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
 

@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-use Alama\Arazzo\Laravel\Persistence\DatabasePendingCorrelationRegistry;
 use Illuminate\Database\ConnectionInterface;
 use Illuminate\Support\Facades\DB;
+use PHPArazzo\Laravel\Persistence\DatabasePendingCorrelationRegistry;
 
 beforeEach(function () {
     $this->registry = new DatabasePendingCorrelationRegistry(DB::connection());

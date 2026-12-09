@@ -1,8 +1,8 @@
 <?php
 
 declare(strict_types=1);
-use Alama\Arazzo\Laravel\Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use PHPArazzo\Laravel\Tests\TestCase;
 
 uses(TestCase::class)->in(__DIR__);
 

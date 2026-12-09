@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Unit;
+namespace PHPArazzo\Laravel\Tests\Unit;
 
-use Alama\Arazzo\Laravel\Queue\LaravelQueueDriver;
 use Illuminate\Support\Facades\Queue;
+use PHPArazzo\Laravel\Queue\LaravelQueueDriver;
 
 it('dispatches to the queue', function (): void {
     Queue::fake();

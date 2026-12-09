@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Persistence;
+namespace PHPArazzo\Laravel\Persistence;
 
 use Illuminate\Database\ConnectionInterface;
 use Psr\Log\LoggerInterface;

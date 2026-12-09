@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\State;
+namespace PHPArazzo\Laravel\Tests\State;
 
-use Alama\Arazzo\Laravel\State\RedisHotStateStore;
 use Illuminate\Contracts\Redis\Factory as RedisFactory;
 use Illuminate\Redis\Connections\Connection;
+use PHPArazzo\Laravel\State\RedisHotStateStore;
 
 function makeRecordingRedisConnection(): Connection
 {

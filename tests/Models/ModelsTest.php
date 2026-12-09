@@ -2,13 +2,13 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Models;
+namespace PHPArazzo\Laravel\Tests\Models;
 
-use Alama\Arazzo\Laravel\Models\ArazzoDefinition;
-use Alama\Arazzo\Laravel\Models\ArazzoEvent;
-use Alama\Arazzo\Laravel\Models\ArazzoExecution;
-use Alama\Arazzo\Laravel\Models\ArazzoPendingCorrelation;
-use Alama\Arazzo\Laravel\Support\Config;
+use PHPArazzo\Laravel\Models\ArazzoDefinition;
+use PHPArazzo\Laravel\Models\ArazzoEvent;
+use PHPArazzo\Laravel\Models\ArazzoExecution;
+use PHPArazzo\Laravel\Models\ArazzoPendingCorrelation;
+use PHPArazzo\Laravel\Support\Config;
 
 it('ArazzoDefinition is instantiable with correct table', function (): void {
     $model = new ArazzoDefinition;

@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace Tests\Laravel;
 
 use Alama\Arazzo\Contracts\Spec\Enum\ExecutionStatus;
-use Alama\Arazzo\Laravel\Persistence\DatabaseExecutionRegistry;
 use Illuminate\Support\Facades\DB;
+use PHPArazzo\Laravel\Persistence\DatabaseExecutionRegistry;
 
 function seedTestDefinitionRow(): void
 {

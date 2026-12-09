@@ -13,9 +13,9 @@ use Alama\Arazzo\Contracts\Spec\StepIo;
 use Alama\Arazzo\Contracts\Spec\StepTarget;
 use Alama\Arazzo\Contracts\Spec\Workflow;
 use Alama\Arazzo\Contracts\State\WorkflowContext;
-use Alama\Arazzo\Laravel\Queue\Jobs\RunExecuteStepJob;
 use Alama\Arazzo\Runner\AsyncRunner;
 use Alama\Arazzo\Runner\Data\ExecuteStepJob;
+use PHPArazzo\Laravel\Queue\Jobs\RunExecuteStepJob;
 use ReflectionMethod;
 
 it('extracts definitionId, workflowId, and executionId from inner job', function (): void {
@@ -52,7 +52,7 @@ it('handle method calls handleStep on AsyncRunner', function (): void {
     $innerJob = new ExecuteStepJob($inStep, $context);
     $wrapper = new RunExecuteStepJob($innerJob);
 
-    $runner = AsyncRunner::create();
+    $runner = AsyncRunner::make();
     try {
         $wrapper->handle($runner);
     } catch (\Throwable) {

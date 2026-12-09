@@ -2,11 +2,11 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Persistence;
+namespace PHPArazzo\Laravel\Tests\Persistence;
 
 use Alama\Arazzo\Contracts\Spec\ArazzoDocument;
-use Alama\Arazzo\Laravel\Persistence\DatabaseDefinitionRegistry;
-use Alama\Arazzo\Laravel\Persistence\DatabaseDefinitionStore;
+use PHPArazzo\Laravel\Persistence\DatabaseDefinitionRegistry;
+use PHPArazzo\Laravel\Persistence\DatabaseDefinitionStore;
 
 it('DatabaseDefinitionStore.find delegates to registry get', function (): void {
     $registry = \Mockery::mock(DatabaseDefinitionRegistry::class);

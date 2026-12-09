@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests\Support;
+namespace PHPArazzo\Laravel\Tests\Support;
 
-use Alama\Arazzo\Laravel\Support\SchemeSourceFetcher;
 use Alama\Arazzo\Sources\Exceptions\SourceFetchException;
 use Alama\Arazzo\Sources\Resolver\Interfaces\SourceFetcher;
 use Illuminate\Contracts\Container\Container;
+use PHPArazzo\Laravel\Support\SchemeSourceFetcher;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 
