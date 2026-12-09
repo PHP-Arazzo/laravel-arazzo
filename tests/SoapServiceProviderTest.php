@@ -2,16 +2,16 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests;
+namespace PHPArazzo\Laravel\Tests;
 
 use Alama\Arazzo\Contracts\Interfaces\ReplacementTargetResolverInterface;
-use Alama\Arazzo\Laravel\SoapServiceProvider;
 use Alama\Arazzo\Protocol\Soap\Execution\SoapRequestBuilder;
 use Alama\Arazzo\Protocol\Soap\Execution\WsdlOperationResolver;
-use Alama\Arazzo\Protocol\Soap\Plugins\SourceNormalizer\WsdlSourceNormalizer;
+use Alama\Arazzo\Protocol\Soap\Normalizer\WsdlSourceNormalizer;
 use Alama\Arazzo\Protocol\Soap\Resolver\XPathReplacementTargetResolver;
 use Alama\Arazzo\Sources\Resolver\Interfaces\SourceFetcher;
 use Illuminate\Support\ServiceProvider;
+use PHPArazzo\Laravel\SoapServiceProvider;
 
 it('the SOAP service provider class exists', function (): void {
     expect(class_exists(SoapServiceProvider::class))->toBeTrue();

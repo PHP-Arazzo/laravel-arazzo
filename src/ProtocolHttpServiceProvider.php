@@ -2,22 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel;
+namespace PHPArazzo\Laravel;
 
+use Alama\Arazzo\Contracts\Interfaces\ExpressionInterface;
 use Alama\Arazzo\Contracts\Interfaces\OutputExtractorInterface;
 use Alama\Arazzo\Contracts\Interfaces\ResponseValidatorInterface;
-use Alama\Arazzo\Evaluation\EvaluationEngineInterface;
-use Alama\Arazzo\Expression\Interfaces\ExpressionEngineInterface;
-use Alama\Arazzo\Laravel\Support\ConfigValue;
+use Alama\Arazzo\Expression\Expression;
 use Alama\Arazzo\Protocol\Http\Execution\DefaultOpenApiExecutor;
 use Alama\Arazzo\Protocol\Http\Execution\Interfaces\OpenApiExecutorInterface;
 use Alama\Arazzo\Protocol\Http\Execution\ResponseSchemaValidator;
 use Alama\Arazzo\Protocol\Http\Execution\StepOutputExtractor;
 use Alama\Arazzo\Protocol\Http\Resolver\OpenApiOperationResolver;
 use Alama\Arazzo\Runner\Registries\OperationExecutorRegistry;
-use Alama\Arazzo\Sources\Registries\SourceNormalizerRegistry;
 use Illuminate\Contracts\Container\Container;
 use Illuminate\Support\ServiceProvider;
+use PHPArazzo\Laravel\Support\ConfigValue;
 use Psr\Http\Client\ClientInterface;
 use Psr\Http\Message\RequestFactoryInterface;
 use Psr\Log\LoggerInterface;
@@ -29,7 +28,7 @@ use Psr\Log\LoggerInterface;
  *
  * @internal stays out of the advertised contract; not part of the public API surface
  */
-final class ProtocolHttpServiceProvider extends ServiceProvider
+class ProtocolHttpServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
@@ -50,11 +49,13 @@ final class ProtocolHttpServiceProvider extends ServiceProvider
             static fn (Container $app): OpenApiExecutorInterface => $app->make(DefaultOpenApiExecutor::class),
         );
 
+        // Expression engine — concrete facade backing the ExpressionInterface port.
+        $this->app->singleton(ExpressionInterface::class, fn (): ExpressionInterface => new Expression);
+
         $this->app->singleton(StepOutputExtractor::class, function (Container $app): StepOutputExtractor {
             return new StepOutputExtractor(
                 $app->make(OpenApiOperationResolver::class),
-                $app->make(EvaluationEngineInterface::class),
-                $app->make(ExpressionEngineInterface::class),
+                $app->make(ExpressionInterface::class),
             );
         });
         $this->app->singleton(
@@ -73,18 +74,11 @@ final class ProtocolHttpServiceProvider extends ServiceProvider
             static fn (Container $app): ResponseValidatorInterface => $app->make(ResponseSchemaValidator::class),
         );
 
-        // Source normalizer registry — filled by protocol registrars when
-        // present, otherwise empty.
-        $this->app->singleton(
-            SourceNormalizerRegistry::class,
-            static fn (): SourceNormalizerRegistry => SourceNormalizerRegistry::create(),
-        );
-
         // Operation executor registry — filled by protocol registrars when
         // present, otherwise empty.
         $this->app->singleton(
             OperationExecutorRegistry::class,
-            static fn (): OperationExecutorRegistry => OperationExecutorRegistry::create(),
+            static fn (): OperationExecutorRegistry => OperationExecutorRegistry::make(),
         );
 
         // Tag vocabulary.

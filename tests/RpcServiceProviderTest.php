@@ -2,15 +2,15 @@
 
 declare(strict_types=1);
 
-namespace Alama\Arazzo\Laravel\Tests;
+namespace PHPArazzo\Laravel\Tests;
 
-use Alama\Arazzo\Laravel\RpcServiceProvider;
 use Alama\Arazzo\Protocol\Rpc\Execution\RpcRequestBuilder;
-use Alama\Arazzo\Protocol\Rpc\Plugins\SourceNormalizer\ProtoSourceNormalizer;
+use Alama\Arazzo\Protocol\Rpc\Normalizer\ProtoSourceNormalizer;
 use Alama\Arazzo\Protocol\Rpc\Protocol\ProtobufOperationResolver;
 use Alama\Arazzo\Protocol\Rpc\Protocol\RpcMessageCodec;
 use Alama\Arazzo\Sources\Resolver\Interfaces\SourceFetcher;
 use Illuminate\Support\ServiceProvider;
+use PHPArazzo\Laravel\RpcServiceProvider;
 
 it('the RPC service provider class exists', function (): void {
     expect(class_exists(RpcServiceProvider::class))->toBeTrue();
