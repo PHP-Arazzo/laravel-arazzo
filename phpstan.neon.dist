@@ -14,7 +14,6 @@ parameters:
         - vendor/php-arazzo/arazzo-contracts/src
         - vendor/php-arazzo/arazzo-expression/src
         - vendor/php-arazzo/arazzo-document/src
-        - vendor/php-arazzo/arazzo-evaluation/src
         - vendor/php-arazzo/arazzo-runner/src
         - vendor/php-arazzo/arazzo-engine/src
         - vendor/php-arazzo/arazzo-cli/src
