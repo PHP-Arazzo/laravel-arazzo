@@ -25,6 +25,8 @@ return [
         'api_key' => env('OPENAI_API_KEY', ''),
         /** @phpstan-ignore larastan.noEnvCallsOutsideOfConfig */
         'model' => env('OPENAI_MODEL', 'gpt-4o'),
+        /** @phpstan-ignore larastan.noEnvCallsOutsideOfConfig */
+        'endpoint' => env('OPENAI_ENDPOINT', 'https://api.openai.com/v1/chat/completions'),
     ],
 
     'definitions_table' => 'arazzo_definitions',
