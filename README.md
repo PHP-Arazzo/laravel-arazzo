@@ -1,4 +1,4 @@
-# alama/laravel-arazzo
+# php-arazzo/laravel-arazzo
 
 Laravel bridge for [`alama/arazzo-core`](../core). Wires the framework-agnostic Arazzo workflow engine into your Laravel application: queue-driven step execution, cache-based locking, Redis-backed hot state, and Eloquent-backed persistence for definitions, executions, events, and pending async correlations.
 
@@ -17,10 +17,10 @@ For how the pieces below fit together internally, see [`docs/architecture/06-lar
 ## Installation
 
 ```bash
-composer require alama/laravel-arazzo
+composer require php-arazzo/laravel-arazzo
 ```
 
-The service provider (`Alama\Arazzo\Laravel\LaravelArazzoServiceProvider`) is auto-discovered. Publish the config and run the migrations:
+The service provider (`PHPArazzo\Laravel\LaravelArazzoServiceProvider`) is auto-discovered. Publish the config and run the migrations:
 
 ```bash
 php artisan vendor:publish --tag="arazzo-config"
