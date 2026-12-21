@@ -1,0 +1,13 @@
+name: Chore / Release Maintenance
+description: CI, dependency updates, static analysis, or release readiness task.
+title: 'chore(<area>): '
+labels:
+  - 'kind:chore'
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Task & Verification
+      description: Scope of maintenance change and verification command.
+    validations:
+      required: true

@@ -1,0 +1,36 @@
+name: Feature / Core Parity Story
+description: Propose a feature or track parity with a php-arazzo core milestone.
+title: 'feat(<area>): '
+labels:
+  - 'kind:feature'
+body:
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level
+      options:
+        - 'level:epic'
+        - 'level:story'
+        - 'level:task'
+    validations:
+      required: true
+  - type: input
+    id: core-parity
+    attributes:
+      label: Core Parity Reference
+      description: Governing issue or milestone in PHP-Arazzo/php-arazzo (leave blank if bridge-only).
+      placeholder: 'PHP-Arazzo/php-arazzo#652 · Milestone: 1.0.0-beta'
+  - type: textarea
+    id: scope
+    attributes:
+      label: Problem & Scope
+      description: What this implements, which core ports it binds, and explicit non-goals.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance Criteria
+      description: Concrete testable outcomes and verification commands (pest, phpstan).
+    validations:
+      required: true

@@ -10,13 +10,30 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout laravel-arazzo
+        uses: actions/checkout@v4
 
-      - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist
+      - name: Checkout php-arazzo core (pre-Packagist)
+        uses: actions/checkout@v4
+        with:
+          repository: PHP-Arazzo/php-arazzo
+          path: ../php-arazzo
+
+      - name: Setup PHP 8.4
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo, pdo_sqlite, xml, json
+          tools: composer:v2
+
+      - name: Link local php-arazzo path repository (pre-Packagist)
+        run: composer config repositories.php-arazzo '{"type":"path","url":"../php-arazzo/packages/*","options":{"symlink":true}}'
+
+      - name: Install dependencies
+        run: composer update --no-interaction --prefer-dist
 
       - name: Run PHPStan
-        run: composer run-script phpstan 2>/dev/null || vendor/bin/phpstan analyse --no-progress
+        run: composer run-script phpstan 2>/dev/null || vendor/bin/phpstan analyse --no-progress --memory-limit=512M
 
       - name: Run Pest tests
         run: vendor/bin/pest

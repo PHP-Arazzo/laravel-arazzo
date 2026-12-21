@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Core Engine Issues (PHP-Arazzo/php-arazzo)
+    url: https://github.com/PHP-Arazzo/php-arazzo/issues
+    about: Report parser, validator, expression, protocol, or core runner issues in the core monorepo.
+  - name: Documentation (php-arazzo.github.io)
+    url: https://php-arazzo.github.io/integrations/overview
+    about: Read the Bridge Parity & Milestone Matrix and framework integration guides.

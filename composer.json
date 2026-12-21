@@ -1,6 +1,6 @@
 {
     "name": "php-arazzo/laravel-arazzo",
-    "version": "2.0.0-alpha.1",
+    "version": "1.0.0-alpha.1",
     "description": "Laravel bridge for alama/arazzo-core: service provider, queue driver, cache lock, Eloquent adapters.",
     "keywords": ["alama", "laravel", "arazzo", "openapi", "workflow"],
     "homepage": "https://github.com/alama/arazzo",
@@ -62,7 +62,9 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
-            "phpstan/extension-installer": true
+            "phpstan/extension-installer": true,
+            "php-http/discovery": true,
+            "tbachert/spi": true
         }
     },
     "minimum-stability": "dev",

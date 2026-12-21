@@ -1,0 +1,20 @@
+name: Bug Report
+description: Report a defect in the Laravel bridge.
+title: 'fix(<area>): '
+labels:
+  - 'kind:bugfix'
+body:
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: 'PHP 8.4 · Laravel 12 · php-arazzo/laravel-arazzo 1.0.0-alpha.x'
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction & Expected Behavior
+      description: Minimal reproduction steps, observed output, and expected output.
+    validations:
+      required: true
